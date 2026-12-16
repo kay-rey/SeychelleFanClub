@@ -1,0 +1,190 @@
+---
+import { Picture } from "astro:assets";
+import { COVER_COPY, COVER_PHOTO } from "@/data/anniversary";
+---
+
+<section class="anniversary-cover z-10">
+	<div class="anniversary-cover-media">
+		<Picture
+			src={COVER_PHOTO.src}
+			alt={COVER_PHOTO.alt}
+			formats={["avif", "webp"]}
+			widths={[640, 768]}
+			sizes="100vw"
+			loading="eager"
+			fetchpriority="high"
+			class="w-full h-full object-cover object-[50%_34%]"
+		/>
+		<!-- Candlelit espresso-burgundy scrim keeping the golden arch kiss luminous -->
+		<div
+			class="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(20,14,13,0.78)_0%,rgba(20,14,13,0.48)_22%,rgba(20,14,13,0.12)_42%,rgba(20,14,13,0.18)_64%,rgba(20,14,13,0.78)_84%,rgba(20,14,13,0.94)_100%)]"
+			aria-hidden="true"
+		></div>
+		<!-- Subtle inset champagne hairline frame -->
+		<div
+			class="absolute inset-4 sm:inset-7 md:inset-10 border border-primary/20 pointer-events-none"
+			aria-hidden="true"
+		></div>
+	</div>
+
+	<div
+		id="cover-sparkle-layer"
+		class="fixed inset-0 z-20 pointer-events-none overflow-hidden hidden items-center justify-center"
+		aria-hidden="true"
+	>
+		<div class="veil-flash"></div>
+	</div>
+
+	<div class="anniversary-cover-ui">
+		<header class="w-full max-w-3xl mx-auto text-center space-y-4 sm:space-y-5 editorial-fade-up px-2">
+			<p class="font-sans text-[0.68rem] sm:text-xs uppercase tracking-[0.3em] text-primary/95">
+				{COVER_COPY.eyebrow}
+			</p>
+
+			<div class="flex items-center justify-center gap-4 max-w-xs mx-auto" aria-hidden="true">
+				<span class="h-px flex-1 bg-primary/35"></span>
+				<span class="font-serif italic text-sm text-primary/90">II</span>
+				<span class="h-px flex-1 bg-primary/35"></span>
+			</div>
+
+			<h1 class="font-script text-5xl sm:text-6xl md:text-7xl lg:text-8xl leading-[1.25] py-1 text-balance text-foreground drop-shadow-[0_2px_18px_rgba(0,0,0,0.65)]">
+				{COVER_COPY.title}
+			</h1>
+
+			<p class="font-serif italic text-base sm:text-xl text-foreground/85 tracking-wide drop-shadow-[0_1px_10px_rgba(0,0,0,0.65)]">
+				{COVER_COPY.subtitle}
+			</p>
+		</header>
+
+		<div class="w-full max-w-xl mx-auto text-center editorial-fade-up">
+			<div id="cover-cta-wrap" class="flex flex-col items-center gap-4">
+				<button
+					id="open-anniversary-btn"
+					type="button"
+					aria-label={COVER_COPY.openAriaLabel}
+					class="group inline-flex flex-col items-center gap-3.5 focus-visible:outline-none cursor-pointer"
+				>
+					<span class="wax-seal seal-pulse" aria-hidden="true">
+						<span class="font-serif italic text-xl tracking-wider text-primary">II</span>
+					</span>
+					<span class="inline-flex items-center justify-center min-h-10 px-9 py-2.5 border border-primary/55 bg-background/55 text-foreground font-sans text-[0.7rem] uppercase tracking-[0.26em] backdrop-blur-sm transition-colors duration-300 group-hover:bg-primary/20 group-hover:border-primary/85 group-focus-visible:ring-2 group-focus-visible:ring-ring">
+						{COVER_COPY.ctaLabel}
+					</span>
+				</button>
+
+				<p class="font-serif italic text-sm sm:text-base text-foreground/80">
+					{COVER_COPY.closingHint}
+				</p>
+			</div>
+
+			<div id="cover-opened-wrap" class="hidden space-y-3" aria-live="polite">
+				<p class="font-serif italic text-xl sm:text-2xl text-primary drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)]">
+					{COVER_COPY.openedMessage}
+				</p>
+				<div class="flex flex-col items-center gap-2 pt-1" aria-hidden="true">
+					<span class="font-sans text-[0.62rem] uppercase tracking-[0.28em] text-foreground/75">
+						Scroll
+					</span>
+					<span class="h-6 w-px bg-primary/50"></span>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<script>
+	const lockCoverHeight = () => {
+		document.documentElement.style.setProperty("--cover-height", `${window.innerHeight}px`);
+	};
+
+	lockCoverHeight();
+	let lastWidth = window.innerWidth;
+
+	window.addEventListener("orientationchange", () => {
+		window.setTimeout(() => {
+			lastWidth = window.innerWidth;
+			lockCoverHeight();
+		}, 200);
+	});
+
+	window.addEventListener("resize", () => {
+		if (window.innerWidth === lastWidth) return;
+		lastWidth = window.innerWidth;
+		lockCoverHeight();
+	});
+
+	const openBtn = document.getElementById("open-anniversary-btn");
+	const ctaWrap = document.getElementById("cover-cta-wrap");
+	const openedWrap = document.getElementById("cover-opened-wrap");
+	const sparkleLayer = document.getElementById("cover-sparkle-layer");
+	const contentEl = document.getElementById("anniversary-content");
+
+	const TONES = ["champagne", "ivory", "burgundy", "ember", "champagne", "ivory"];
+
+	const spawnSparkles = (layer: HTMLElement) => {
+		layer.classList.remove("hidden");
+		layer.classList.add("flex");
+
+		const count = 28;
+		const radius = 240;
+		for (let i = 0; i < count; i += 1) {
+			const ring = i % 3;
+			const distance = radius * (0.52 + ring * 0.24);
+			const angle = (i / count) * 2 * Math.PI - Math.PI / 2 + ring * 0.19;
+			const size = 5 + (i % 4) * 2.5;
+			const delayMs = (i % 7) * 40;
+			const tone = TONES[i % TONES.length];
+			const spin = (i % 2 === 0 ? 1 : -1) * (90 + (i % 5) * 28);
+
+			const dot = document.createElement("div");
+			dot.className = `sparkle-mark sparkle-tone-${tone}`;
+			dot.style.width = `${size}px`;
+			dot.style.height = `${size}px`;
+			dot.style.animationDelay = `${delayMs}ms`;
+			dot.style.setProperty("--tx", `${distance * Math.cos(angle)}px`);
+			dot.style.setProperty("--ty", `${distance * Math.sin(angle)}px`);
+			dot.style.setProperty("--spin", `${spin}deg`);
+			layer.appendChild(dot);
+		}
+
+		window.setTimeout(() => {
+			layer.classList.add("hidden");
+			layer.classList.remove("flex");
+		}, 2200);
+	};
+
+	let isOpened = false;
+
+	openBtn?.addEventListener("click", () => {
+		if (isOpened) return;
+		isOpened = true;
+
+		if (sparkleLayer) spawnSparkles(sparkleLayer);
+
+		if (typeof navigator !== "undefined" && navigator.vibrate) {
+			try {
+				navigator.vibrate([35, 45, 70]);
+			} catch {
+				// Ignore unsupported vibration
+			}
+		}
+
+		document.documentElement.setAttribute("data-unlocked", "");
+		ctaWrap?.classList.add("hidden");
+		openedWrap?.classList.remove("hidden");
+
+		if (contentEl) {
+			contentEl.hidden = false;
+		}
+
+		window.dispatchEvent(new CustomEvent("anniversary:unlocked"));
+
+		requestAnimationFrame(() => {
+			requestAnimationFrame(() => {
+				window.setTimeout(() => {
+					contentEl?.scrollIntoView({ behavior: "smooth", block: "start" });
+				}, 60);
+			});
+		});
+	});
+</script>

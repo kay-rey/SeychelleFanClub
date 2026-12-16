@@ -10,8 +10,9 @@
 # testing
 /coverage
 
-# next.js
-/.next/
+# astro
+/.astro/
+/dist/
 /out/
 
 # production
@@ -52,3 +53,6 @@ Thumbs.db
 /public/images/birthday/thumbs/
 /public/images/birthday/shareimage/original/
 /public/images/birthday/letter/original/
+
+# Anniversary camera originals (keep local; site uses web exports)
+/public/images/anniversary/originals/

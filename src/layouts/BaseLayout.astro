@@ -1,0 +1,97 @@
+---
+import "@/styles/global.css";
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = "Two years, Seychelle",
+	description = "Two years of us — December 15, 2024 to December 15, 2026",
+} = Astro.props;
+
+const siteUrl = Astro.site ?? new URL("https://www.seychellereyes.com");
+const shareImageUrl = new URL("/images/anniversary/share-og.jpg", siteUrl).toString();
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#140e0d" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonicalUrl} />
+
+		<link rel="icon" href="/favicon.ico" />
+		<link rel="shortcut icon" href="/favicon.ico" />
+		<link rel="apple-touch-icon" href="/favicon.ico" />
+
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:image" content={shareImageUrl} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Our wedding kiss beneath the glowing golden arch" />
+
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={shareImageUrl} />
+
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:wght@300;400;500;600&family=Great+Vibes&display=swap"
+		/>
+
+		<style is:inline>
+			html,
+			body {
+				margin: 0;
+				background: #140e0d;
+				overflow: hidden;
+			}
+			html[data-unlocked] {
+				background: #140e0d;
+				overflow-x: hidden;
+				overflow-y: auto;
+			}
+			html[data-unlocked] body {
+				overflow: visible;
+				background: inherit;
+			}
+			.anniversary-cover {
+				position: relative;
+				width: 100%;
+				height: 100vh;
+				height: 100svh;
+				height: var(--cover-height, 100svh);
+				overflow: hidden;
+			}
+			.anniversary-cover-media {
+				position: absolute;
+				inset: 0;
+			}
+			.anniversary-cover-media img {
+				height: 100%;
+				width: 100%;
+				object-fit: cover;
+				object-position: 50% 34%;
+			}
+		</style>
+	</head>
+	<body class="font-sans">
+		<slot />
+		<script>
+			import { inject } from "@vercel/analytics";
+			inject();
+		</script>
+	</body>
+</html>

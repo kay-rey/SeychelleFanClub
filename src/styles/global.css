@@ -1,0 +1,347 @@
+@import "tailwindcss";
+
+:root {
+	--font-cormorant: "Cormorant Garamond", Georgia, serif;
+	--font-great-vibes: "Great Vibes", cursive;
+	--font-dm-sans: "DM Sans", system-ui, sans-serif;
+
+	/* Candlelit winter editorial: deep espresso, velvet burgundy, candlelight ivory, champagne gold */
+	--background: oklch(0.16 0.015 24);
+	--foreground: oklch(0.95 0.015 75);
+	--card: oklch(0.21 0.025 18);
+	--card-foreground: oklch(0.95 0.015 75);
+	--primary: oklch(0.79 0.075 78);
+	--primary-foreground: oklch(0.16 0.015 24);
+	--secondary: oklch(0.35 0.095 14);
+	--secondary-foreground: oklch(0.95 0.015 75);
+	--muted: oklch(0.24 0.022 20);
+	--muted-foreground: oklch(0.74 0.02 65);
+	--accent: oklch(0.45 0.1 16);
+	--accent-foreground: oklch(0.95 0.015 75);
+	--border: oklch(0.79 0.075 78 / 0.18);
+	--ring: oklch(0.79 0.075 78 / 0.55);
+}
+
+@theme inline {
+	--font-serif: var(--font-cormorant);
+	--font-script: var(--font-great-vibes);
+	--font-sans: var(--font-dm-sans);
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-border: var(--border);
+	--color-ring: var(--ring);
+}
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+	html {
+		background-color: #140e0d;
+		overflow: hidden;
+		scrollbar-width: none;
+		-ms-overflow-style: none;
+	}
+	html[data-unlocked] {
+		background-color: #140e0d;
+		overflow-x: hidden;
+		overflow-y: auto;
+	}
+	html::-webkit-scrollbar {
+		display: none;
+	}
+	body {
+		background-color: inherit;
+		min-height: 100%;
+		overflow: hidden;
+		scrollbar-width: none;
+		-ms-overflow-style: none;
+		@apply text-foreground font-sans antialiased;
+	}
+	html[data-unlocked] body {
+		overflow: visible;
+	}
+	body::-webkit-scrollbar {
+		display: none;
+	}
+}
+
+/* Locked cover: one in-flow viewport. Pixel height via --cover-height
+   (set once in JS) so mobile URL-bar show/hide cannot resize the hero. */
+.anniversary-cover {
+	position: relative;
+	width: 100%;
+	height: 100vh;
+	height: 100svh;
+	height: var(--cover-height, 100svh);
+	overflow: hidden;
+}
+
+.anniversary-cover-media {
+	position: absolute;
+	inset: 0;
+}
+
+.anniversary-cover-media img {
+	height: 100%;
+	width: 100%;
+	object-fit: cover;
+	object-position: 50% 34%;
+}
+
+.anniversary-cover-ui {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	align-items: center;
+	padding: clamp(2rem, 5vh, 3.75rem) 1.5rem clamp(2.25rem, 6vh, 4rem);
+}
+
+/* Tactile burgundy wax seal */
+.wax-seal {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 4.35rem;
+	height: 4.35rem;
+	border-radius: 9999px;
+	background:
+		radial-gradient(circle at 32% 28%, rgba(185, 76, 86, 0.72), transparent 55%),
+		radial-gradient(circle at 68% 72%, rgba(42, 10, 16, 0.85), transparent 62%),
+		linear-gradient(145deg, #7f2636 0%, #561622 60%, #3d0f18 100%);
+	border: 1px solid rgba(214, 182, 132, 0.5);
+	box-shadow:
+		inset 0 1px 2px rgba(245, 237, 226, 0.25),
+		inset 0 -3px 6px rgba(20, 8, 10, 0.55),
+		0 10px 26px rgba(0, 0, 0, 0.55),
+		0 0 28px rgba(107, 32, 46, 0.45);
+	transition:
+		transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+		box-shadow 0.35s ease,
+		border-color 0.35s ease;
+}
+
+.wax-seal::before {
+	content: "";
+	position: absolute;
+	inset: 6px;
+	border-radius: 9999px;
+	border: 1px solid rgba(214, 182, 132, 0.38);
+	pointer-events: none;
+}
+
+.group:hover .wax-seal,
+.group:focus-visible .wax-seal {
+	transform: scale(1.05);
+	border-color: rgba(214, 182, 132, 0.85);
+	box-shadow:
+		inset 0 1px 2px rgba(245, 237, 226, 0.35),
+		inset 0 -3px 6px rgba(20, 8, 10, 0.55),
+		0 12px 32px rgba(0, 0, 0, 0.65),
+		0 0 36px rgba(214, 182, 132, 0.28);
+}
+
+/* Cotton-vellum letter paper resting on the dark espresso backdrop */
+.letter-vellum-face {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background:
+		radial-gradient(ellipse at 50% 0%, rgba(214, 182, 132, 0.16), transparent 55%),
+		radial-gradient(ellipse at 85% 100%, rgba(164, 126, 94, 0.14), transparent 50%),
+		#f4ece0;
+	border: 1px solid rgba(214, 182, 132, 0.45);
+	box-shadow:
+		0 4px 12px rgba(0, 0, 0, 0.35),
+		0 24px 56px rgba(0, 0, 0, 0.55);
+}
+
+.letter-vellum-face::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: url("/images/anniversary/paper-texture.jpg") center / cover no-repeat;
+	opacity: 0.42;
+	mix-blend-mode: multiply;
+	pointer-events: none;
+}
+
+/* Native photo lightbox dialog */
+dialog.photo-lightbox {
+	margin: auto;
+	padding: 0;
+	max-width: min(94vw, 56rem);
+	max-height: 92vh;
+	background: transparent;
+	border: none;
+	color: #f5ede2;
+	overflow: visible;
+}
+
+dialog.photo-lightbox::backdrop {
+	background: rgba(14, 9, 8, 0.92);
+	backdrop-filter: blur(8px);
+}
+
+dialog.photo-lightbox[open] {
+	animation: lightbox-fade-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes lightbox-fade-in {
+	from {
+		opacity: 0;
+		transform: scale(0.97);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+@keyframes editorial-fade-up {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.editorial-fade-up {
+	animation: editorial-fade-up 0.9s ease-out both;
+}
+
+/* Section / plate entrance as content scrolls into view */
+.reveal-on-scroll {
+	opacity: 0;
+	transform: translateY(1.35rem);
+	transition:
+		opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+		transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+	will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-visible {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+@keyframes seal-pulse {
+	0%,
+	100% {
+		box-shadow:
+			inset 0 1px 2px rgba(245, 237, 226, 0.25),
+			inset 0 -3px 6px rgba(20, 8, 10, 0.55),
+			0 10px 26px rgba(0, 0, 0, 0.55),
+			0 0 22px rgba(214, 182, 132, 0.16);
+	}
+	50% {
+		box-shadow:
+			inset 0 1px 2px rgba(245, 237, 226, 0.32),
+			inset 0 -3px 6px rgba(20, 8, 10, 0.55),
+			0 10px 26px rgba(0, 0, 0, 0.55),
+			0 0 38px rgba(214, 182, 132, 0.36);
+	}
+}
+
+.seal-pulse {
+	animation: seal-pulse 3.2s ease-in-out infinite;
+}
+
+@keyframes veil-flash {
+	0% {
+		opacity: 0;
+	}
+	16% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+.veil-flash {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background:
+		radial-gradient(circle at 50% 60%, rgba(214, 182, 132, 0.36), transparent 55%),
+		radial-gradient(circle at 50% 50%, rgba(107, 32, 46, 0.28), transparent 72%);
+	animation: veil-flash 2s ease-out both;
+}
+
+@keyframes sparkle-burst {
+	0% {
+		transform: translate(0, 0) scale(0.35) rotate(0deg);
+		opacity: 0;
+	}
+	15% {
+		opacity: 1;
+	}
+	100% {
+		transform: translate(var(--tx), var(--ty)) scale(1) rotate(var(--spin, 120deg));
+		opacity: 0;
+	}
+}
+
+.sparkle-mark {
+	position: absolute;
+	border-radius: 9999px;
+	animation: sparkle-burst 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+	box-shadow: 0 0 12px currentColor;
+}
+
+.sparkle-tone-champagne {
+	background: #d6b684;
+	color: rgba(214, 182, 132, 0.6);
+}
+
+.sparkle-tone-ivory {
+	background: #f5ede2;
+	color: rgba(245, 237, 226, 0.45);
+}
+
+.sparkle-tone-burgundy {
+	background: #9e3a4c;
+	color: rgba(158, 58, 76, 0.55);
+}
+
+.sparkle-tone-ember {
+	background: #c87b53;
+	color: rgba(200, 123, 83, 0.55);
+}
+
+/* Respect prefers-reduced-motion: disable or simplify animations */
+@media (prefers-reduced-motion: reduce) {
+	.editorial-fade-up,
+	.reveal-on-scroll,
+	.seal-pulse,
+	.veil-flash,
+	.sparkle-mark,
+	.wax-seal,
+	dialog.photo-lightbox[open] {
+		animation: none !important;
+		transition: none !important;
+	}
+
+	.reveal-on-scroll {
+		opacity: 1 !important;
+		transform: none !important;
+	}
+}
