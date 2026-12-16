@@ -2,19 +2,19 @@
 import { ANNIVERSARY_NOTES } from "@/data/anniversary";
 ---
 
-<section class="py-24 md:py-32 px-4 relative z-10 bg-[#1c1012]/70 border-y border-border">
+<section class="py-16 sm:py-20 md:py-32 px-4 relative z-10 bg-[#1c1012]/70 border-y border-border">
 	<div class="container mx-auto max-w-5xl">
-		<header class="text-center space-y-4 mb-16 md:mb-20">
+		<header class="text-center space-y-3.5 sm:space-y-4 mb-12 sm:mb-16 md:mb-20">
 			<p class="font-sans text-[0.65rem] uppercase tracking-[0.28em] text-primary/90">
 				Year Two
 			</p>
-			<h2 class="font-serif text-4xl md:text-5xl text-foreground text-balance">
+			<h2 class="font-serif text-[2.1rem] sm:text-4xl md:text-5xl text-foreground text-balance">
 				What stays with me
 			</h2>
 		</header>
-		<div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-10">
+		<div class="grid grid-cols-1 md:grid-cols-3 gap-9 md:gap-10 divide-y divide-border/60 md:divide-y-0">
 			{ANNIVERSARY_NOTES.map((note, index) => (
-				<div class="reveal-on-scroll" style={`transition-delay: ${index * 90}ms;`}>
+				<div class="reveal-on-scroll pt-9 first:pt-0 md:pt-0" style={`transition-delay: ${index * 90}ms;`}>
 					<article class="text-center space-y-5">
 						<div class="mx-auto flex h-10 w-10 items-center justify-center text-primary">
 							{note.icon === "flame" && (

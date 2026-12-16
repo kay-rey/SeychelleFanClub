@@ -83,7 +83,12 @@ const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
 				height: 100%;
 				width: 100%;
 				object-fit: cover;
-				object-position: 50% 34%;
+				object-position: 50% 28%;
+			}
+			@media (min-width: 768px) {
+				.anniversary-cover-media img {
+					object-position: 50% 34%;
+				}
 			}
 		</style>
 	</head>
